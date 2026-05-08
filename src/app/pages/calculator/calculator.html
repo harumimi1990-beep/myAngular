@@ -1,0 +1,47 @@
+
+<div class="form-container">
+  <div class="calculator-form">
+    <label for="num1">First Number</label>
+    <input [(ngModel)]="num1" type="number" placeholder="Enter first number">
+
+    <label for="num2">Second Number</label>
+    <input [(ngModel)]="num2" type="number" placeholder="Enter second number">
+
+    <div class="button-group">
+      <button class="save-btn" (click)="btnCalculate('+')">
+        <i class="fa-solid fa-add"></i>Add 
+      </button>
+
+      <button class="save-btn" (click)="btnCalculate('-')">
+        <i class="fa-solid fa-subtract"></i>Subtract 
+      </button>
+
+      <button class="save-btn" (click)="btnCalculate('*')">
+        <i class="fa-solid fa-times"></i>Multiple 
+      </button>
+
+      <button class="save-btn" (click)="btnCalculate('/')">
+        <i class="fa-solid fa-divide"></i>Divide 
+      </button>
+
+    </div>
+  </div>
+
+  <br>
+    <!-- <div [ngClass]="result <= 10 ? 'error':'correct' "> Number is {{ result <= 10 ? 'less':'more'}}</div> -->
+  <div class="result-text">
+    Result: {{result}}
+    @if (result != 0 ){
+        @if (result < 10) {
+            <div class="error">
+                The number is less than 10
+            </div>
+        } @else {
+            <div class="warning">
+                The number is more than 10
+            </div>
+        }
+    }
+
+  </div>
+</div>
